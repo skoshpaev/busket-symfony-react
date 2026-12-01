@@ -51,7 +51,8 @@
     "symfony/validator": "7.4.*",
     "symfony/var-dumper": "7.4.*",
     "symfony/var-exporter": "7.4.*",
-    "symfony/yaml": "7.4.*"
+    "symfony/yaml": "7.4.*",
+    "ext-fileinfo": "*"
   },
   "autoload": {
     "psr-4": {

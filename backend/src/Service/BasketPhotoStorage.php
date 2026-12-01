@@ -7,11 +7,11 @@ use finfo;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
-final class BasketPhotoStorage
+final readonly class BasketPhotoStorage
 {
     public function __construct(
         #[Autowire('%env(resolve:UPLOAD_DIR)%')]
-        private readonly string $uploadDirectory,
+        private string $uploadDirectory,
     ) {
     }
 
@@ -23,7 +23,7 @@ final class BasketPhotoStorage
         }
 
         $image = @getimagesize($path);
-        $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($path);
+        $mimeType = new finfo(FILEINFO_MIME_TYPE)->file($path);
         $allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
         if (!is_array($image) || !is_string($mimeType) || !in_array($mimeType, $allowedMimeTypes, true)) {
             throw new RuntimeException('Файл не является изображением JPEG, PNG или WebP.');
