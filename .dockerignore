@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+backend/.env
+**/.env.local
+**/.env.*.local
+backend/vendor
+backend/var
+frontend/node_modules
+frontend/dist
+uploads
+data
+backups
+.DS_Store

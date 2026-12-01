@@ -1,0 +1,14 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    default_locale: ru
+    csrf_protection: true
+    router:
+        utf8: true
+    trusted_proxies: 'REMOTE_ADDR'
+    trusted_headers: [x-forwarded-for, x-forwarded-proto]
+    session:
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+    php_errors:
+        log: true
