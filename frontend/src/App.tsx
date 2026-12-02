@@ -180,7 +180,7 @@ function HomePage({ settings }: { settings: PublicSettings }) {
       <section className="hero page-width">
         <div className="hero__copy">
           <p className="eyebrow"><span className="eyebrow__mark" /> JOHANNESBURG · WOVEN BY HAND</p>
-          <h1>{tagline ?? 'Space for the things you carry.'}</h1>
+          <h2>{tagline ?? 'Space for the things you carry.'}</h2>
           <p className="hero__lead">{introduction ?? 'Handwoven baskets from Johannesburg, shaped around your home, your routines and the ideas you bring to the workshop.'}</p>
           <p className="hero__support">Browse the current collection or start with a question. Size, colour, use and price can be discussed before you decide.</p>
           <div className="hero__actions">
