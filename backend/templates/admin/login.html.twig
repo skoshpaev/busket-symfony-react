@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="{{ app.request.locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Вход в панель мастерской</title>
+    <title>{{ 'Вход в панель мастерской'|trans }}</title>
     <style>
         :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f4f1e9; color: #28231d; }
         * { box-sizing: border-box; }
@@ -18,27 +18,42 @@
         input:focus-visible, button:focus-visible { outline: 3px solid #ba7a43; outline-offset: 3px; }
         button { width: 100%; min-height: 48px; margin-top: 24px; border: 0; border-radius: 8px; background: #513b2a; color: white; font: inherit; font-weight: 700; cursor: pointer; }
         .error { margin: 18px 0 0; padding: 12px 14px; border-radius: 8px; background: #fff0ed; color: #8b271d; }
+        .language-switch { position: fixed; top: 18px; right: 20px; display: flex; gap: 6px; padding: 4px; border: 1px solid #d8d0c4; border-radius: 999px; background: #fffdf9; }
+        .language-switch form { margin: 0; }
+        .language-switch button { width: auto; min-height: 0; margin: 0; padding: 7px 11px; border-radius: 999px; background: transparent; color: #513b2a; font-size: .9rem; }
+        .language-switch button[aria-pressed="true"] { background: #513b2a; color: white; }
+        @media (max-width: 520px) { .language-switch { top: 12px; right: 12px; } }
     </style>
 </head>
 <body>
+<nav class="language-switch" aria-label="{{ 'Язык интерфейса'|trans }}">
+    {% for locale, label in {'ru': 'Русский', 'en': 'English'} %}
+        <form method="post" action="{{ path('admin_locale') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_locale') }}">
+            <input type="hidden" name="locale" value="{{ locale }}">
+            <input type="hidden" name="returnTo" value="{{ app.request.requestUri }}">
+            <button type="submit" aria-pressed="{{ app.request.locale == locale ? 'true' : 'false' }}">{{ label }}</button>
+        </form>
+    {% endfor %}
+</nav>
 <main>
-    <p class="eyebrow">Johannesburg · Basket workshop</p>
-    <h1>Вход для администратора</h1>
-    <p class="intro">Используйте учётную запись, созданную служебной командой в контейнере PHP.</p>
+    <p class="eyebrow">{{ 'Johannesburg · Basket workshop'|trans }}</p>
+    <h1>{{ 'Вход для администратора'|trans }}</h1>
+    <p class="intro">{{ 'Используйте учётную запись, созданную служебной командой в контейнере PHP.'|trans }}</p>
 
     {% if error %}
         <p class="error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
     {% endif %}
 
     <form method="post" action="{{ path('admin_login') }}">
-        <label for="email">Электронная почта</label>
+        <label for="email">{{ 'Электронная почта'|trans }}</label>
         <input id="email" name="email" type="email" value="{{ last_username }}" autocomplete="username" required autofocus>
 
-        <label for="password">Пароль</label>
+        <label for="password">{{ 'Пароль'|trans }}</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-        <button type="submit">Войти</button>
+        <button type="submit">{{ 'Войти'|trans }}</button>
     </form>
 </main>
 </body>

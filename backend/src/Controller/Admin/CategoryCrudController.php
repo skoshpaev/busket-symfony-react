@@ -6,6 +6,7 @@ use App\Entity\Category;
 use App\Entity\Product;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
@@ -15,13 +16,20 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 final class CategoryCrudController extends AbstractCrudController
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
+    public function __construct()
     {
     }
 
     public static function getEntityFqcn(): string
     {
         return Category::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Категория')
+            ->setEntityLabelInPlural('Категории');
     }
 
     public function configureFields(string $pageName): iterable

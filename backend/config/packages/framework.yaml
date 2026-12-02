@@ -1,6 +1,7 @@
 framework:
     secret: '%env(APP_SECRET)%'
     default_locale: ru
+    enabled_locales: ['ru', 'en']
     csrf_protection: true
     router:
         utf8: true

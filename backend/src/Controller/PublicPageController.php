@@ -31,7 +31,7 @@ final class PublicPageController extends AbstractController
         }
 
         $workshopName = $this->settingText($values['workshop_name'] ?? null) ?? 'Basket Workshop';
-        $tagline = $this->settingText($values['tagline'] ?? null) ?? 'Space for the things you carry.';
+        $tagline = $this->settingText($values['tagline'] ?? null) ?? 'Handcrafted baskets tailored for your pure delight.';
         $description = $this->settingText($values['intro'] ?? null)
             ?? 'Explore handwoven baskets from a Johannesburg workshop, or send an enquiry about a piece and the details you have in mind.';
         $title = 'Handwoven Baskets in Johannesburg | '.$workshopName;

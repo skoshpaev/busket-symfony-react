@@ -1,40 +1,40 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
-{% block content_title %}Обзор мастерской{% endblock %}
+{% block content_title %}{{ 'Обзор мастерской'|trans }}{% endblock %}
 
 {% block main %}
-    <section aria-label="Сводка сайта" class="content-panel">
-        <p>Здесь собраны записи, которые уже есть в системе. Пустые счётчики означают, что данные ещё не добавлены.</p>
+    <section aria-label="{{ 'Сводка сайта'|trans }}" class="content-panel">
+        <p>{{ 'Здесь собраны записи, которые уже есть в системе. Пустые счётчики означают, что данные ещё не добавлены.'|trans }}</p>
         <div class="row">
             <div class="col-12 col-md-4">
                 <div class="card">
                     <div class="card-body">
-                        <h2 class="h5">Новые заявки</h2>
+                        <h2 class="h5">{{ 'Новые заявки'|trans }}</h2>
                         <p class="display-5 mb-1">{{ newEnquiries }}</p>
-                        <p class="text-muted mb-0">Ожидают первичного рассмотрения</p>
+                        <p class="text-muted mb-0">{{ 'Ожидают первичного рассмотрения'|trans }}</p>
                     </div>
                 </div>
             </div>
             <div class="col-12 col-md-4">
                 <div class="card">
                     <div class="card-body">
-                        <h2 class="h5">Опубликованные корзины</h2>
+                        <h2 class="h5">{{ 'Опубликованные корзины'|trans }}</h2>
                         <p class="display-5 mb-1">{{ publishedProducts }}</p>
-                        <p class="text-muted mb-0">Видны в каталоге сайта</p>
+                        <p class="text-muted mb-0">{{ 'Видны в каталоге сайта'|trans }}</p>
                     </div>
                 </div>
             </div>
             <div class="col-12 col-md-4">
                 <div class="card">
                     <div class="card-body">
-                        <h2 class="h5">Опубликованные категории</h2>
+                        <h2 class="h5">{{ 'Опубликованные категории'|trans }}</h2>
                         <p class="display-5 mb-1">{{ publishedCategories }}</p>
-                        <p class="text-muted mb-0">Доступны для просмотра</p>
+                        <p class="text-muted mb-0">{{ 'Доступны для просмотра'|trans }}</p>
                     </div>
                 </div>
             </div>
         </div>
         <hr>
-        <p><strong>Начните с категорий.</strong> Добавьте категорию, затем корзину и её фотографии. Публикуйте сведения только после подтверждения мастерской.</p>
+        <p><strong>{{ 'Начните с категорий.'|trans }}</strong> {{ 'Добавьте категорию, затем корзину и её фотографии. Публикуйте сведения только после подтверждения мастерской.'|trans }}</p>
     </section>
 {% endblock %}

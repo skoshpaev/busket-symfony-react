@@ -18,6 +18,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Validator\Constraints\Image;
 
 final class ProductPhotoCrudController extends AbstractCrudController
@@ -25,6 +26,7 @@ final class ProductPhotoCrudController extends AbstractCrudController
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly BasketPhotoStorage $photoStorage,
+        private readonly TranslatorInterface $translator,
         #[Autowire('%env(resolve:UPLOAD_DIR)%')]
         private readonly string $uploadDirectory,
     ) {
@@ -33,6 +35,13 @@ final class ProductPhotoCrudController extends AbstractCrudController
     public static function getEntityFqcn(): string
     {
         return ProductPhoto::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Фотография')
+            ->setEntityLabelInPlural('Фотографии');
     }
 
     public function configureActions(Actions $actions): Actions
@@ -73,7 +82,7 @@ final class ProductPhotoCrudController extends AbstractCrudController
     {
         $product = $this->entityManager->getRepository(Product::class)->findOneBy([], ['id' => 'ASC']);
         if (!$product instanceof Product) {
-            throw new NotFoundHttpException('Сначала создайте корзину, затем добавляйте её фотографии.');
+            throw new NotFoundHttpException($this->translator->trans('Сначала создайте корзину, затем добавляйте её фотографии.'));
         }
 
         return new ProductPhoto($product, '', '', 'application/octet-stream', 0);

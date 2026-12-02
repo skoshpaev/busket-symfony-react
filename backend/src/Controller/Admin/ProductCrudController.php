@@ -18,18 +18,27 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ProductCrudController extends AbstractCrudController
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly BasketPhotoStorage $photoStorage,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
     public static function getEntityFqcn(): string
     {
         return Product::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Корзина')
+            ->setEntityLabelInPlural('Корзины');
     }
 
     public function configureActions(Actions $actions): Actions
@@ -76,7 +85,7 @@ final class ProductCrudController extends AbstractCrudController
     {
         $category = $this->entityManager->getRepository(Category::class)->findOneBy([], ['sortOrder' => 'ASC', 'id' => 'ASC']);
         if (!$category instanceof Category) {
-            throw new NotFoundHttpException('Сначала создайте категорию, затем добавляйте корзину.');
+            throw new NotFoundHttpException($this->translator->trans('Сначала создайте категорию, затем добавляйте корзину.'));
         }
 
         return new Product($category, '', '');

@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\SiteSetting;
 use App\Enum\SiteSettingKey;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
@@ -12,6 +13,14 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 
 final class SiteSettingCrudController extends AbstractCrudController
 {
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Настройка сайта')
+            ->setEntityLabelInPlural('Настройки сайта')
+            ->overrideTemplate('crud/index', 'admin/site_setting_index.html.twig');
+    }
+
     public static function getEntityFqcn(): string
     {
         return SiteSetting::class;

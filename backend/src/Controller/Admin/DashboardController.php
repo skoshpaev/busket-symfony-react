@@ -12,12 +12,15 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 final class DashboardController extends AbstractDashboardController
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager)
-    {
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+        private readonly TranslatorInterface $translator,
+    ) {
     }
 
     public function index(): Response
@@ -32,8 +35,8 @@ final class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Мастерская корзин')
-            ->setLocales(['ru']);
+            ->setTitle($this->translator->trans('Мастерская корзин'))
+            ->setTranslationDomain('messages');
     }
 
     public function configureMenuItems(): iterable
@@ -48,6 +51,8 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(CustomerCrudController::class, 'Клиенты', 'fa fa-address-book');
         yield MenuItem::section('Сайт');
         yield MenuItem::linkTo(SiteSettingCrudController::class, 'Настройки', 'fa fa-sliders');
+        yield MenuItem::section('Управление доступом');
+        yield MenuItem::linkTo(AdminUserCrudController::class, 'Администраторы', 'fa fa-user-shield');
         yield MenuItem::section();
         yield MenuItem::linkToLogout('Выйти', 'fa fa-right-from-bracket');
     }

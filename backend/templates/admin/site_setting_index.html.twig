@@ -1,0 +1,17 @@
+{% extends '@EasyAdmin/crud/index.html.twig' %}
+
+{% block page_actions %}
+    {{ parent() }}
+    <form action="{{ path('admin_locale') }}" method="post" class="admin-locale-control d-flex align-items-end gap-2">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_locale') }}">
+        <input type="hidden" name="returnTo" value="{{ app.request.requestUri }}">
+        <div>
+            <label class="form-label mb-1" for="admin-locale">{{ 'Язык админки'|trans }}</label>
+            <select class="form-select form-select-sm" id="admin-locale" name="locale">
+                <option value="ru" {{ app.request.locale == 'ru' ? 'selected' : '' }}>Русский</option>
+                <option value="en" {{ app.request.locale == 'en' ? 'selected' : '' }}>English</option>
+            </select>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="submit">{{ 'Сохранить язык'|trans }}</button>
+    </form>
+{% endblock %}

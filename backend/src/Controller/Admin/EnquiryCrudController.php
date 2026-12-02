@@ -20,12 +20,24 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class EnquiryCrudController extends AbstractCrudController
 {
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     public static function getEntityFqcn(): string
     {
         return Enquiry::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Заявка')
+            ->setEntityLabelInPlural('Заявки');
     }
 
     public function configureActions(Actions $actions): Actions
@@ -79,7 +91,7 @@ final class EnquiryCrudController extends AbstractCrudController
 
     public function createEntity(string $entityFqcn): ?object
     {
-        throw new AccessDeniedHttpException('Заявки создаются только через публичную форму.');
+        throw new AccessDeniedHttpException($this->translator->trans('Заявки создаются только через публичную форму.'));
     }
 
     private static function statusChoices(): array
